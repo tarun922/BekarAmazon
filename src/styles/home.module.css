@@ -1,0 +1,27 @@
+/* home.module.css */
+.home {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 16px;       /* navbar floating dikhe */
+}
+
+.down {
+    flex: 1;
+    padding: 24px;
+    min-width: 0;
+    box-sizing: border-box;
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .top { padding: 8px 10px; }
+    .down { padding: 16px; }
+}

@@ -1,4 +1,16 @@
-body{
-    background-color: black;
-    color: white;
+:root {
+    --bg: #d8c6b6;
+    --surface: #e4d3c4;
+    --text: #3d2f29;
+    --accent: #f27a4a;
+    --accent-dark: #d95a2b;
+    --shadow-dark: rgba(110, 80, 58, 0.45);
+    --shadow-light: rgba(255, 244, 232, 0.65);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Nunito", "Poppins", system-ui, sans-serif;
 }

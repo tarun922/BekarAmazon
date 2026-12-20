@@ -1,0 +1,158 @@
+/* top.module.css */
+
+.navbar {
+    position: sticky;         /* scroll pe upar chipka rahe */
+    top: 12px;                /* upar se thoda gap */
+    z-index: 100;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;              /* margin ke saath bahar na nikle */
+    min-height: 64px;
+    margin: 12px 16px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #e9d9cb, #d2bcaa);
+    box-shadow:
+        8px 8px 18px var(--shadow-dark),
+        -6px -6px 14px var(--shadow-light),
+        inset 2px 2px 4px rgba(255, 244, 232, 0.6),
+        inset -3px -3px 6px rgba(140, 100, 72, 0.28);
+}
+
+/* upar wali glossy shine */
+.navbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+    border-radius: 28px 28px 50% 50% / 28px 28px 18px 18px;
+    pointer-events: none;
+}
+
+.left,
+.right {
+    position: relative;       /* shine ke upar rahe */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+}
+
+.left {
+    flex-shrink: 0;
+}
+
+.right {
+    gap: 10px;
+    min-width: 0;
+}
+
+.logo,
+.home,
+.trending,
+.search {
+    display: flex;
+    align-items: center;
+}
+
+.logobtn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 800;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    padding: 10px 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ecddd0, #d3bdab);
+    box-shadow:
+        5px 5px 10px var(--shadow-dark),
+        -4px -4px 8px var(--shadow-light),
+        inset 1px 1px 2px rgba(255, 244, 232, 0.6);
+    transition: transform 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+/* button ki gloss */
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    color: var(--accent-dark);
+}
+
+/* dabane pe andar dhans jaye, clay jaisa */
+.btn:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+/* Tablet / badi phone */
+@media (max-width: 768px) {
+    .navbar {
+        top: 8px;
+        margin: 8px 10px;
+        padding: 0 12px;
+        border-radius: 22px;
+    }
+    .logobtn {
+        font-size: 20px;
+    }
+    .btn {
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: 14px;
+    }
+    .right {
+        gap: 6px;
+    }
+}
+
+/* Chhoti phone */
+@media (max-width: 520px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .left {
+        justify-content: center;
+    }
+    .right {
+        justify-content: space-around;
+        overflow-x: auto;
+        padding: 6px 4px 10px;    /* shadow kat na jaye */
+    }
+}
